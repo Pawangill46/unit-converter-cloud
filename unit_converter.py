@@ -22,7 +22,9 @@ def convert_temperature(value, unit):
         return value * 9 / 5 + 32  # C -> F
     if unit == "F":
         return (value - 32) * 5 / 9  # F -> C
-    raise ValueError("unit must be 'C' or 'F'")
+    if unit == "K":
+        return value - 273.15  # K -> C
+    raise ValueError("unit must be 'C', 'F' or 'K'")
 
 
 def main():
