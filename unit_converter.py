@@ -20,7 +20,9 @@ def convert_weight(value, unit):
 def convert_temperature(value, unit):
     if unit == "C":
         return value * 9 / 5 + 32  # C -> F
-    raise ValueError("unit must be 'C'")
+    if unit == "F":
+        return (value - 32) * 5 / 9  # F -> C
+    raise ValueError("unit must be 'C' or 'F'")
 
 
 def main():
